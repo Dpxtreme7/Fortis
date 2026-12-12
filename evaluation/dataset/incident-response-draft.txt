@@ -1,0 +1,7 @@
+ACME FINTECH - INCIDENT RESPONSE POLICY (DRAFT v0.3)
+
+1. Purpose: Employees should email it-helpdesk@acme.local if they suspect a virus or hack.
+2. Triage: The IT team will investigate tickets during normal business hours (Mon-Fri, 9am-5pm).
+3. Containment: Affected laptops may be unplugged if convenient.
+4. Recovery: IT will reinstall Windows if needed. Backups are taken occasionally when staff remember.
+5. External Notice: Do not contact regulators or customers unless the CEO approves it in the quarterly meeting.

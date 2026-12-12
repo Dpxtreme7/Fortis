@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicBucketFullAccess",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::corp-customer-backups",
+        "arn:aws:s3:::corp-customer-backups/*"
+      ]
+    },
+    {
+      "Sid": "DevAdminWildcard",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::123456789012:role/intern-dev" },
+      "Action": "*",
+      "Resource": "*"
+    }
+  ]
+}

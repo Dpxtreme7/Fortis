@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  webapp:
+    image: company/portal:latest
+    privileged: true
+    user: root
+    ports:
+      - "0.0.0.0:8080:8080"
+    volumes:
+      - /:/host
+    environment:
+      - DB_USER=admin
+      - DB_PASS=ProdPass2026!
+      - DEBUG=true
+  postgres:
+    image: postgres:13
+    ports:
+      - "0.0.0.0:5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=postgres
