@@ -53,6 +53,7 @@ if ($LASTEXITCODE -ne 0) {
     Write-Host "  [ok] Dependencies present"
 }
 
+$ErrorActionPreference = "Continue"
 # 4. llama-cpp-python: prebuilt CUDA wheel if GPU, else prebuilt CPU wheel
 #    (never builds from source - that needs MSVC/CMake which we can't assume)
 $marker = Join-Path $PSScriptRoot ".llama-cuda-ok"
