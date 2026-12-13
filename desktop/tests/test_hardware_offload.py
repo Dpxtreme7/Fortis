@@ -261,7 +261,7 @@ def test_load_sync_passes_threads_and_batch(engine_state, fake_llama, monkeypatc
     kwargs = constructed[0]
     assert kwargs["n_threads"] == 5
     assert kwargs["n_batch"] == 777
-    assert kwargs["n_ctx"] == 8192
+    assert kwargs["n_ctx"] == 4096
     assert kwargs["n_gpu_layers"] == 0
 
 

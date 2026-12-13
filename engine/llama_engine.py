@@ -225,7 +225,7 @@ def _load_sync() -> None:
             try:
                 llm = Llama(
                     model_path=path,
-                    n_ctx=settings.n_ctx,
+                    n_ctx=min(settings.n_ctx, 4096) if n_gpu == 0 else settings.n_ctx,
                     n_gpu_layers=n_gpu,
                     n_threads=n_threads,
                     n_batch=settings.n_batch,
@@ -324,7 +324,7 @@ async def chat(
     # Resolve the default outside the executor closure: assigning to
     # max_tokens inside run() would make it a closure-local name and the
     # first read would raise UnboundLocalError.
-    limit = max_tokens if max_tokens is not None else (3072 if json_mode else 2048)
+    limit = max_tokens if max_tokens is not None else (3072 if json_mode else 1024)
 
     def run() -> str:
         out = _complete(llm, messages, temperature, limit)
