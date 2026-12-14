@@ -1,0 +1,88 @@
+[
+  {
+    "source_file": "auth_service.py",
+    "iocs": {
+      "ipv4": [
+        "0.0.0.0"
+      ]
+    },
+    "mitre_techniques": [
+      {
+        "technique_id": "T1552.001",
+        "name": "Unsecured Credentials: Credentials In Files",
+        "tactic": "Credential Access"
+      }
+    ],
+    "risk_level": "MEDIUM"
+  },
+  {
+    "source_file": "docker-compose-prod.yml",
+    "iocs": {
+      "ipv4": [
+        "0.0.0.0"
+      ],
+      "risky_ports": [
+        "5432"
+      ]
+    },
+    "mitre_techniques": [
+      {
+        "technique_id": "T1611",
+        "name": "Escape to Host",
+        "tactic": "Privilege Escalation"
+      },
+      {
+        "technique_id": "T1552.001",
+        "name": "Unsecured Credentials: Credentials In Files",
+        "tactic": "Credential Access"
+      },
+      {
+        "technique_id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access"
+      }
+    ],
+    "risk_level": "CRITICAL"
+  },
+  {
+    "source_file": "hardened-ssh.conf",
+    "iocs": {},
+    "mitre_techniques": [],
+    "risk_level": "LOW"
+  },
+  {
+    "source_file": "incident-response-draft.txt",
+    "iocs": {},
+    "mitre_techniques": [],
+    "risk_level": "LOW"
+  },
+  {
+    "source_file": "nginx-gateway.conf",
+    "iocs": {},
+    "mitre_techniques": [
+      {
+        "technique_id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "tactic": "Initial Access"
+      },
+      {
+        "technique_id": "T1557",
+        "name": "Adversary-in-the-Middle (Weak TLS)",
+        "tactic": "Credential Access"
+      }
+    ],
+    "risk_level": "HIGH"
+  },
+  {
+    "source_file": "s3-backup-policy.json",
+    "iocs": {},
+    "mitre_techniques": [
+      {
+        "technique_id": "T1078.004",
+        "name": "Valid Accounts: Cloud Accounts (Over-permissive IAM)",
+        "tactic": "Privilege Escalation"
+      }
+    ],
+    "risk_level": "MEDIUM"
+  }
+]
